@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("pet_theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteirinha Pet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#005e3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carteirinha">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#afd953;--green:#005e3a;--brown:#4c371a;--brown2:#674e2f;--cream:#ffe9de;--card:#fff8f3;--line:#ecd3c3;--gt:#005e3a;--b2s:#674e2f;--inp:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,sans-serif;background:var(--cream);color:var(--brown);min-height:100vh}
+h1,h2,h3,.brand{font-family:Fredoka,sans-serif;font-weight:500;margin:0}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;transition:.15s}
+.btn:hover{background:#007a4b;transform:translateY(-1px)}
+.btn.soft{background:var(--lime);color:var(--green)}
+.btn.soft:hover{background:#c0e76a}
+.btn.ghost{background:transparent;color:var(--brown2);border:2px solid var(--line)}
+.btn.ghost:hover{background:var(--inp);color:var(--brown)}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;color:var(--brown);background:var(--inp);border:2px solid var(--line);border-radius:14px;padding:10px 14px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+label{display:block;font-size:13px;font-weight:700;color:var(--brown2);margin:0 0 5px 4px}
+.field{margin-bottom:14px}
+.paw{width:1em;height:1em;fill:currentColor}
+
+/* login */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+background:radial-gradient(circle at 15% 20%,rgba(175,217,83,.35) 0 90px,transparent 91px),radial-gradient(circle at 88% 85%,rgba(175,217,83,.3) 0 130px,transparent 131px),var(--cream)}
+.auth-card{background:var(--card);border-radius:32px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 10px 0 var(--lime),0 18px 40px rgba(76,55,26,.12);text-align:center}
+.logo{width:68px;height:68px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:36px;margin:0 auto 12px}
+.auth-card h1{font-size:30px;color:var(--gt)}
+.auth-card p{color:var(--brown2);margin:6px 0 20px}
+.seg{display:flex;background:var(--cream);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px;font-weight:700;color:var(--brown2)}
+.seg button.on{background:var(--green);color:#fff}
+.auth-card form{text-align:left}
+.or{display:flex;align-items:center;gap:10px;color:var(--brown2);font-size:13px;margin:16px 0}
+.or:before,.or:after{content:"";flex:1;height:2px;background:var(--line)}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--inp);border:2px solid var(--line);border-radius:999px;padding:10px;font-weight:700;color:var(--brown)}
+.gbtn:hover{border-color:var(--lime)}
+.err{color:#9a3412;background:#ffe4d6;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px;text-align:left}
+
+/* app */
+header{background:var(--green);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-radius:0 0 28px 28px}
+.brand{font-size:22px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand .paw{color:var(--lime);font-size:26px}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35);padding:8px 16px;font-size:14px}
+header .btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+.petbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pets{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.pet{background:var(--card);border:2px solid var(--line);color:var(--brown);border-radius:999px;padding:8px 18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pet.on{background:var(--lime);border-color:var(--lime);color:var(--green)}
+.pet small{font-weight:600;color:var(--brown2)}
+.empty{text-align:center;background:var(--card);border-radius:28px;padding:44px 20px;color:var(--brown2)}
+.empty .logo{background:var(--lime);color:var(--green)}
+.hero{background:var(--card);border-radius:28px;padding:18px 22px;display:flex;align-items:center;gap:16px;margin-bottom:18px;box-shadow:0 5px 0 var(--line)}
+.hero .logo{margin:0;width:56px;height:56px;font-size:28px;flex:none}
+.hero h2{font-size:26px;color:var(--gt)}
+.hero p{margin:2px 0 0;color:var(--brown2);font-size:14px}
+.hero .del{margin-left:auto;background:none;border:0;color:var(--brown2);text-decoration:underline;font-size:13px}
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--cream);margin-bottom:10px}
+nav.tabs button{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 8px;color:var(--brown);font-family:Fredoka,sans-serif;font-size:16px;line-height:1.2}
+nav.tabs button span{display:block;font-family:Nunito;font-size:12px;color:var(--brown2);font-weight:700;margin-top:2px}
+nav.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+nav.tabs button.on span{color:var(--lime)}
+.panel{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 5px 0 var(--line)}
+.panel>h3{font-size:22px;color:var(--gt);margin-bottom:4px}
+.panel>.sub{color:var(--brown2);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--brown2);margin:4px 0 0 4px}
+.list{margin-top:26px;display:grid;gap:12px}
+.list h4{font-family:Fredoka;font-weight:500;font-size:17px;margin:0;color:var(--brown2)}
+.item{background:var(--inp);border:2px solid var(--line);border-left:8px solid var(--lime);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.item.late{border-left-color:var(--b2s)}
+.item .info{flex:1;min-width:0}
+.item b{font-family:Fredoka;font-weight:500;font-size:18px;color:var(--gt)}
+.item .brandtag{color:var(--brown2);font-size:14px;font-weight:600}
+.dates{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.dates span em{font-style:normal;color:var(--brown2);font-weight:600}
+.note{font-size:13px;color:var(--brown2);margin-top:6px}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin-top:8px}
+.b-ok{background:#e4f3bd;color:var(--green)}
+.b-soon{background:var(--lime);color:var(--green)}
+.b-late{background:var(--b2s);color:#fff}
+.x{background:none;border:0;color:var(--brown2);font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
+.x:hover{background:var(--cream)}
+.none{color:var(--brown2);text-align:center;padding:14px;font-size:14px}
+dialog{border:0;border-radius:28px;background:var(--card);color:var(--brown);padding:26px;width:min(400px,92vw);box-shadow:0 20px 60px rgba(76,55,26,.3)}
+dialog::backdrop{background:rgba(76,55,26,.45)}
+dialog h3{color:var(--gt);font-size:22px;margin-bottom:16px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}nav.tabs button{font-size:14px;padding:10px 4px}#delPet{display:none}}
+
+#verify{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.stat b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:var(--gt);font-weight:500}
+.stat span{font-size:12px;color:var(--brown2);font-weight:700}
+nav.tabs.two{grid-template-columns:repeat(2,1fr)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--brown);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;transition:.2s}
+.chip.late{background:var(--b2s);border-color:var(--b2s);color:#fff}
+.chip:hover{background:var(--lime);border-color:var(--lime);color:var(--green);transform:translateY(-2px)}
+.tel{color:var(--gt);font-weight:700;text-decoration:none}
+.badges .badge{margin:6px 6px 0 0}
+.chip.wa{background:var(--green);border-color:var(--green);color:#fff}
+.chip.wa:hover{background:var(--lime);border-color:var(--lime);color:var(--green)}
+.more{display:block;margin:16px auto 0}
+#infoDlg{width:min(520px,94vw)}
+#idB{max-height:60vh;overflow:auto;margin-bottom:12px}
+.sec{font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);margin:16px 0 4px;font-size:17px}
+.rrow{padding:8px 0;border-bottom:2px dashed var(--line)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+#tabs{grid-template-columns:repeat(4,1fr)}
+.sched{background:var(--inp);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:18px}
+.sched h4{font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);margin:0 0 4px;font-size:18px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:2px dashed var(--line);flex-wrap:wrap}
+.srow .badge{margin:0}
+/* animacoes */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.92) translateY(12px)}60%{transform:scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slideOut{to{opacity:0;transform:translateX(30px) scale(.95)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes drift{0%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-26px) rotate(calc(var(--r) + 12deg))}100%{transform:translateY(0) rotate(var(--r))}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(175,217,83,.7)}50%{box-shadow:0 0 0 7px rgba(175,217,83,0)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.auth-card{animation:pop .6s cubic-bezier(.3,1.4,.5,1) both}
+.logo{animation:bob 3s ease-in-out infinite}
+.logo:hover{animation:wiggle .5s}
+.bgpaw{position:absolute;color:var(--lime);opacity:.35;animation:drift 7s ease-in-out infinite;pointer-events:none}
+#auth{position:relative;overflow:hidden}
+.auth-card{position:relative;z-index:1}
+.err:not(.hidden){animation:shake .4s}
+.btn:active,.gbtn:active,.pet:active{transform:scale(.95)}
+.pet,.gbtn,nav.tabs button{transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s,border-color .2s,color .2s}
+.pet:hover,nav.tabs button:hover{transform:translateY(-3px) rotate(-1deg)}
+.pet.on .paw{animation:wiggle .6s}
+.hero.pop,.panel.pop,.empty{animation:pop .5s cubic-bezier(.3,1.3,.5,1) both}
+.hero .logo{animation:bob 3s ease-in-out infinite}
+.field input,.field select{transition:border-color .2s,transform .2s,box-shadow .2s}
+input:focus,select:focus{transform:translateY(-2px);box-shadow:0 6px 0 rgba(175,217,83,.35)}
+.item{transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateX(4px) rotate(-.4deg);box-shadow:0 6px 14px rgba(76,55,26,.1)}
+.item.in{animation:slideIn .45s cubic-bezier(.3,1.2,.5,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+.item.out{animation:slideOut .28s ease-in forwards}
+.b-soon{animation:pulse 1.8s infinite}
+.x{transition:transform .2s,background .2s}
+.x:hover{transform:rotate(90deg)}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+dialog[open]::backdrop{animation:fadeUp .3s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.emo{line-height:1;display:inline-block;vertical-align:-2px}
+.hero .logo{background:var(--lime);color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.mods{display:grid;gap:10px;margin-bottom:14px}
+.mbtn{background:var(--lime);color:var(--green);border:0;border-radius:20px;padding:14px;font-family:Fredoka,sans-serif;font-size:18px;box-shadow:0 5px 0 #8fb53f;transition:transform .15s,box-shadow .15s}
+.mbtn:hover{transform:translateY(-2px)}
+.mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8fb53f}
+.crow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.crow .cn{flex:1 1 160px;width:auto}.crow .cm{flex:2 1 220px;width:auto}.crow .cd{flex:0 0 84px;width:84px}
+.ti{display:none}
+nav.tabs button .sm{display:none}
+nav.tabs button b{font-weight:500}
+.auth-card .logo{animation:none!important}
+@media(max-width:560px){
+  main#home{padding-bottom:110px}
+  #tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;margin:0;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -6px 18px rgba(76,55,26,.12)}
+  #tabs button{border:0;background:transparent;border-radius:16px;padding:7px 2px;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--brown2)}
+  #tabs button .ti{display:block;width:24px;height:24px}
+  #tabs button .lg,#tabs button span{display:none}
+  #tabs button .sm{display:block;font-weight:700}
+  #tabs button.on{background:var(--lime);color:var(--green)}
+  #tabs button:hover{transform:none}
+}
+.callout{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:13px 15px;border-radius:18px;background:var(--lime);color:var(--green);border:2px solid var(--green);box-shadow:0 4px 0 var(--green)}
+.callout b{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px;line-height:1.2}
+.callout span{font-size:13px;font-weight:700;color:var(--brown)}
+.chip.vbtn{font-size:16px;padding:9px 20px;border:2px solid var(--green);color:var(--gt);background:var(--inp);box-shadow:0 3px 0 var(--lime)}
+.chip.vbtn.on{background:var(--green);color:#fff;box-shadow:0 3px 0 #003d26}
+input[readonly]{background:var(--cream);font-weight:700;color:var(--gt)}
+.pill{display:inline-block;background:var(--cream);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--brown2);margin:6px 6px 0 0}
+.hero .del{border:2px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
+.bn{position:absolute;top:-6px;right:-4px;background:var(--lime);color:var(--green);border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px}
+.chip.nt{background:var(--b2s);border-color:var(--b2s);color:#fff}
+@media(max-width:560px){
+  #who,#bell .bt{display:none}
+  .brand{font-size:19px}
+  .pets{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.pet{flex:none}
+  .panel{padding:16px}.item{padding:12px}
+  .hero{padding:14px 16px;gap:12px;flex-wrap:wrap}
+  .hero h2{font-size:22px}
+  .hero>div:nth-child(2){flex:1;min-width:0}
+  .hero #editPet{order:3;width:100%;margin-left:0!important;padding:9px;text-align:center}
+}
+input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--green)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--brown2);font-size:13px;margin:0 0 4px}
+.ck a,dialog a:not(.btn){color:var(--gt);font-weight:700}
+.b-idle{background:#f1e3d8;color:var(--brown2)}
+.tglx{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--brown2);cursor:pointer;transition:transform .2s}
+.tglx:hover{transform:rotate(-12deg) scale(1.06)}
+.tglx .paw{font-size:20px}
+.tglh{padding:8px 12px!important}
+@media(prefers-reduced-motion:no-preference){html.tt *,html.tt *:before,html.tt *:after{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}}
+/* ---------- modo escuro ---------- */
+html[data-theme="dark"]{--cream:#1d1510;--card:#2b2017;--line:#4c371a;--brown:#ffe9de;--brown2:#d4b9a3;--gt:#afd953;--inp:#241a12;color-scheme:dark}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9a8470}
+html[data-theme="dark"] .b-idle{background:#3b2c1d}
+html[data-theme="dark"] .b-ok{background:rgba(175,217,83,.18);color:var(--gt)}
+html[data-theme="dark"] .err{background:#4a2a1a;color:#ffb899}
+html[data-theme="dark"] .callout{background:#33401d;color:var(--gt);border-color:var(--lime);box-shadow:0 4px 0 var(--green)}
+html[data-theme="dark"] .chip.vbtn,html[data-theme="dark"] .chip.vbtn.on{border-color:var(--lime)}
+html[data-theme="dark"] .mbtn{box-shadow:0 5px 0 #6b8a2a}
+html[data-theme="dark"] .bgpaw{opacity:.16}
+html[data-theme="dark"] .auth-card{box-shadow:0 10px 0 var(--green),0 18px 40px rgba(0,0,0,.45)}
+html[data-theme="dark"] #auth{background:radial-gradient(circle at 15% 20%,rgba(175,217,83,.12) 0 90px,transparent 91px),radial-gradient(circle at 88% 85%,rgba(175,217,83,.1) 0 130px,transparent 131px),var(--cream)}
+html[data-theme="dark"] dialog{box-shadow:0 20px 60px rgba(0,0,0,.6);border:2px solid var(--line)}
+html[data-theme="dark"] dialog::backdrop{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] #tabs{box-shadow:0 -6px 18px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.2" ry="2.9"/><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.9"/><path d="M12 11c-3.3 0-6 2.7-6 5.6 0 2 1.6 3 3.2 3 1 0 1.8-.4 2.8-.4s1.8.4 2.8.4c1.6 0 3.2-1 3.2-3 0-2.9-2.7-5.6-6-5.6z"/></symbol>
+<symbol id="cat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3l5 3.2a9 9 0 0 1 6 0L20 3v8.5a8 8 0 0 1-16 0zM8.8 10.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM15.2 10.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM10.6 14.4h2.8L12 15.9z"/></symbol>
+<symbol id="dog" viewBox="0 0 24 24"><path d="M6.2 6.2C3.6 5.8 2 8.5 2.5 12.5c.2 1.6 1.6 2.3 3 1.5z"/><path d="M17.8 6.2c2.6-.4 4.2 2.3 3.7 6.3-.2 1.6-1.6 2.3-3 1.5z"/><path fill-rule="evenodd" d="M12 6.2a6.5 6.8 0 1 0 0 13.6 6.5 6.8 0 0 0 0-13.6zM9.2 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM14.8 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10.4 15.4h3.2L12 17z"/></symbol>
+<symbol id="i-vacina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+<symbol id="i-vermifugo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+<symbol id="i-antipulgas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-peso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol></svg>
+
+<!-- LOGIN -->
+<section id="auth">
+<button class="tglx" id="themeBtn2" type="button" title="Tema claro/escuro" aria-label="Alternar tema claro e escuro"><svg class="paw"><use href="#i-moon"/></svg></button><svg class="paw bgpaw" style="left:8%;top:12%;font-size:46px;--r:-20deg;animation-delay:-0s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:80%;top:10%;font-size:34px;--r:25deg;animation-delay:-2s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:88%;top:58%;font-size:54px;--r:15deg;animation-delay:-4s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:6%;top:72%;font-size:40px;--r:-10deg;animation-delay:-1s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:45%;top:88%;font-size:30px;--r:30deg;animation-delay:-3s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:60%;top:6%;font-size:26px;--r:-30deg;animation-delay:-5s"><use href="#paw"/></svg>
+  <div class="auth-card">
+    <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
+    <h1>Carteirinha Pet</h1>
+    <p>A saúde do seu bichinho, sempre em dia.</p>
+    <div class="seg">
+      <button id="tIn" class="on" type="button">Entrar</button>
+      <button id="tUp" type="button">Criar conta</button>
+    </div>
+    <div id="authErr" class="err hidden"></div>
+    <form id="authForm">
+      <div class="field su hidden"><label>Nome completo</label><input id="nm" maxlength="80" autocomplete="name"></div>
+      <div class="field su hidden"><label>Telefone (com DDD)</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999"></div>
+      <div class="field"><label>E-mail</label><input id="em" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Senha</label><input id="pw" type="password" minlength="6" required autocomplete="current-password"></div>
+      <div class="field su hidden"><label class="ck"><input id="cons" type="checkbox"><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
+      <button class="btn" style="width:100%" id="authBtn">Entrar</button>
+    </form>
+    <div class="or">ou</div>
+    <button class="gbtn" id="gBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+      Continuar com Google
+    </button>
+    <p style="margin:16px 0 0;font-size:12px;color:var(--brown2)">Ao entrar, você concorda com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--gt);font-weight:700">Política de Privacidade</a>.</p>
+  </div>
+</section>
+
+<!-- VERIFICAR E-MAIL -->
+<section id="verify" class="hidden">
+  <div class="auth-card">
+    <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
+    <h1>Confirme seu e-mail</h1>
+    <p>Enviamos um link para <b id="vmail"></b>. Clique nele e volte aqui.</p>
+    <div id="vErr" class="err hidden"></div>
+    <button class="btn" id="vOk" style="width:100%;margin-bottom:10px">Já confirmei</button>
+    <button class="btn soft" id="vRe" style="width:100%;margin-bottom:10px">Reenviar e-mail</button>
+    <button class="btn ghost" id="vOut" style="width:100%">Sair</button>
+    <p style="font-size:12px;margin:14px 0 0">Não achou? Olhe a caixa de spam.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <header>
+    <div class="brand"><svg class="paw"><use href="#paw"/></svg>Carteirinha Pet</div>
+    <span id="who" style="font-size:14px;opacity:.85"></span>
+    <button class="btn ghost tglh" id="themeBtn" type="button" title="Tema claro/escuro" aria-label="Alternar tema claro e escuro"><svg class="paw" style="font-size:18px;vertical-align:-3px"><use href="#i-moon"/></svg></button>
+    <button class="btn ghost" id="bell" style="position:relative"><svg class="paw" style="font-size:18px;vertical-align:-3px"><use href="#i-bell"/></svg><span class="bt"> Avisos</span><span id="bellN" class="bn hidden">0</span></button>
+    <button class="btn ghost hidden" id="admBtn">Administração</button>
+    <button class="btn ghost" id="out">Sair</button>
+  </header>
+  <main id="home">
+    <div class="petbar">
+      <div class="pets" id="pets"></div>
+      <button class="btn soft" id="addPet">Novo pet</button>
+    </div>
+    <div id="empty" class="empty hidden">
+      <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
+      <h2 style="color:var(--gt)">Vamos começar?</h2>
+      <p>Cadastre seu primeiro pet para montar a carteirinha dele.</p>
+      <button class="btn" onclick="petDlg.showModal()">Cadastrar pet</button>
+    </div>
+    <div id="content" class="hidden">
+      <div class="hero">
+        <div class="logo" id="pLogo"></div>
+        <div><h2 id="pName"></h2><p id="pInfo"></p></div>
+        <button class="del" id="editPet" style="margin-left:auto">Editar</button>
+        <button class="del" id="delPet" style="margin-left:0">Excluir pet</button>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="panel" id="panel"></div>
+    </div>
+    <p style="text-align:center;margin-top:34px"><button id="delAcc" style="background:none;border:0;color:var(--brown2);text-decoration:underline;font-size:13px">Minha conta e privacidade</button></p>
+  </main>
+  <main id="admin" class="hidden">
+    <div class="hero">
+      <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
+      <div><h2>Administração</h2><p id="syncInfo"></p></div>
+      <button class="btn soft" id="syncBtn" style="margin-left:auto">Atualizar</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs">
+      <button id="aU" class="on">Tutores<span>nome, e-mail ou telefone</span></button>
+      <button id="aP">Animais<span>filtros e atrasos</span></button>
+      <button id="aM">Ajustes<span>mensagens, produtos, vacinas</span></button>
+    </nav>
+    <div class="panel" id="aPanel"></div>
+  </main>
+</section>
+
+<dialog id="delDlg">
+  <h3>Excluir conta</h3>
+  <p style="color:var(--brown2);font-size:14px;margin:0 0 14px">Isso apaga sua conta, todos os seus pets e todo o histórico de vacinas, vermífugos e antipulgas. Não dá para desfazer.</p>
+  <div id="delErr" class="err hidden"></div>
+  <div class="field hidden" id="delPwF"><label>Sua senha</label><input id="delPw" type="password" autocomplete="current-password"></div>
+  <div class="field"><label>Digite EXCLUIR para confirmar</label><input id="delTxt" autocomplete="off"></div>
+  <div class="row"><button type="button" class="btn ghost" id="delNo">Cancelar</button><button type="button" class="btn" id="delGo" style="background:var(--b2s)" disabled>Excluir tudo</button></div>
+</dialog>
+
+<dialog id="instDlg">
+  <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
+  <h3 style="text-align:center">Instalar como app?</h3>
+  <p style="color:var(--brown2);font-size:14px;margin:0 0 16px;text-align:center">Tenha a Carteirinha Pet na tela inicial, abrindo em tela cheia como um aplicativo.</p>
+  <p id="instIos" class="hidden" style="background:var(--cream);border-radius:14px;padding:10px 14px;font-size:13px;margin:0 0 16px">No iPhone ou iPad, abra no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
+  <div class="row"><button type="button" class="btn ghost" id="instNo">Agora não</button><button type="button" class="btn" id="instGo">Instalar</button></div>
+</dialog>
+
+<dialog id="consDlg">
+  <h3>Antes de continuar</h3>
+  <p style="color:var(--brown2);font-size:14px;margin:0 0 14px">Para usar a Carteirinha Pet, precisamos do seu aceite à <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade e Termos de Uso</a>. Ela explica quais dados tratamos, para quê e como você pode editá-los, baixá-los ou excluí-los.</p>
+  <div class="row"><button type="button" class="btn ghost" id="consNo">Recusar e sair</button><button type="button" class="btn" id="consOk">Li e aceito</button></div>
+</dialog>
+
+<dialog id="accDlg">
+  <h3>Minha conta e privacidade</h3>
+  <p style="margin:0 0 12px;font-size:14px;color:var(--brown2)">E-mail: <b id="aem"></b></p>
+  <div class="field"><label>Nome completo</label><input id="anm" maxlength="80"></div>
+  <div class="field"><label>Telefone (com DDD)</label><input id="aph" type="tel" inputmode="tel"></div>
+  <button type="button" class="btn" id="accSave">Salvar dados</button>
+  <p class="hint" id="aok"></p>
+  <h4 class="sec">Seus dados</h4>
+  <div style="display:grid;gap:8px">
+    <button type="button" class="btn soft" id="accExp">Baixar meus dados (JSON)</button>
+    <a href="privacidade.html" target="_blank" rel="noopener" class="btn ghost" style="text-align:center;text-decoration:none">Política de Privacidade</a>
+    <button type="button" class="btn ghost" id="accDel" style="color:#9a3412">Excluir minha conta e dados</button>
+  </div>
+  <div class="row" style="margin-top:14px"><button type="button" class="btn" onclick="accDlg.close()">Fechar</button></div>
+</dialog>
+
+<dialog id="nDlg">
+  <h3>Avisos</h3>
+  <div id="nBody" style="max-height:55vh;overflow:auto"></div>
+  <div id="nPerm" class="hidden callout" style="margin:14px 0 0"><b>Ativar notificações</b><span>Receba os avisos de atraso no aparelho.</span><button type="button" class="btn" id="nOn" style="margin-top:8px;background:var(--green)">Ativar</button></div>
+  <div class="row" style="margin-top:14px"><button type="button" class="btn" onclick="nDlg.close()">Fechar</button></div>
+</dialog>
+
+<dialog id="modDlg">
+  <div class="logo" style="width:56px;height:56px;font-size:28px"><svg class="paw"><use href="#paw"/></svg></div>
+  <h3 id="modT" style="text-align:center;margin-bottom:4px"></h3>
+  <p style="text-align:center;color:var(--brown2);font-size:14px;margin:0 0 16px">Qual é o modelo?</p>
+  <div id="modBtns" class="mods"></div>
+  <div class="row" style="justify-content:center"><button type="button" class="btn ghost" onclick="modDlg.close()">Cancelar</button></div>
+</dialog>
+
+<dialog id="profDlg">
+  <h3>Complete seu cadastro</h3>
+  <form id="profForm">
+    <div class="field"><label>Nome completo</label><input id="cn" required maxlength="80"></div>
+    <div class="field"><label>Telefone (com DDD)</label><input id="cp" type="tel" inputmode="tel" required placeholder="(51) 99999-9999"></div>
+    <div class="field"><label class="ck"><input id="cc" type="checkbox"><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
+    <div class="row"><button class="btn">Salvar</button></div>
+  </form>
+</dialog>
+
+<dialog id="infoDlg">
+  <h3 id="idT"></h3>
+  <div id="idB"></div>
+  <div class="row"><button type="button" class="btn" onclick="infoDlg.close()">Fechar</button></div>
+</dialog>
+
+<dialog id="petDlg">
+  <h3 id="petT">Novo pet</h3>
+  <form id="petForm" method="dialog">
+    <div class="field"><label>Nome</label><input id="pn" required maxlength="40"></div>
+    <div class="field"><label>Espécie</label>
+      <select id="ps"><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div>
+    <div class="field"><label>Nascimento (opcional)</label><input id="pb" type="date"></div>
+    <div class="row"><button type="button" class="btn ghost" onclick="petDlg.close()">Cancelar</button><button class="btn">Salvar</button></div>
+  </form>
+</dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, sendEmailVerification, deleteUser, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp, getDocs, setDoc, getDoc, where, Timestamp, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDmxv2O5TEDd7oadkZZr06ulY3tzrWIVQA",
+  authDomain: "carteirinha-agro-do-jair.firebaseapp.com",
+  projectId: "carteirinha-agro-do-jair",
+  storageBucket: "carteirinha-agro-do-jair.firebasestorage.app",
+  messagingSenderId: "250890828306",
+  appId: "1:250890828306:web:03cf87934b1d3d05f936cb"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- auth ---------- */
+let mode = "in";
+const setMode = m => {
+  mode = m;
+  $("tIn").classList.toggle("on", m === "in"); $("tUp").classList.toggle("on", m === "up");
+  $("authBtn").textContent = m === "in" ? "Entrar" : "Criar conta";
+  $("pw").autocomplete = m === "in" ? "current-password" : "new-password";
+  $("authErr").classList.add("hidden");
+  document.querySelectorAll(".su").forEach(x => x.classList.toggle("hidden", m === "in"));
+  $("nm").required = $("ph").required = $("cons").required = m === "up";
+};
+$("tIn").onclick = () => setMode("in"); $("tUp").onclick = () => setMode("up");
+const msgs = {
+  "auth/invalid-credential": "E-mail ou senha incorretos.", "auth/email-already-in-use": "Este e-mail já está cadastrado.",
+  "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.", "auth/invalid-email": "E-mail inválido.",
+  "auth/popup-closed-by-user": "Login cancelado.", "auth/too-many-requests": "Muitas tentativas. Tente mais tarde.",
+  "auth/operation-not-allowed": "Método de login não habilitado no Firebase.",
+  "app/invalid-profile": "Informe seu nome completo e um telefone válido com DDD.", "app/consent": "Aceite a Política de Privacidade para criar a conta.", "auth/network-request-failed": "Sem conexão. Tente novamente."
+};
+const showErr = e => { const b = $("authErr"); b.textContent = msgs[e.code] || "Algo deu errado. Tente novamente."; b.classList.remove("hidden"); };
+let signupP = null, profile = null, view = "home";
+const POLICY_V = "2026-11-29";
+const ADMIN = "eW2c4pVntDZHq0M9Hx7z26CUagw2";
+const digits = v => (v || "").replace(/\D/g, "");
+const okPhone = d => d.length === 10 || d.length === 11;
+const mask = v => { v = digits(v).slice(0, 11); if (v.length > 10) return `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`; if (v.length > 6) return `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`; if (v.length > 2) return `(${v.slice(0, 2)}) ${v.slice(2)}`; return v; };
+const fmtPhone = d => mask(d || "");
+$("ph").oninput = e => e.target.value = mask(e.target.value);
+$("cp").oninput = e => e.target.value = mask(e.target.value);
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("em").value.trim(), pw = $("pw").value;
+  try {
+    if (mode === "in") { await signInWithEmailAndPassword(auth, email, pw); return; }
+    const name = $("nm").value.trim(), phone = digits($("ph").value);
+    if (name.length < 3 || !okPhone(phone)) throw { code: "app/invalid-profile" };
+    if (!$("cons").checked) throw { code: "app/consent" };
+    signupP = (async () => {
+      const c = await createUserWithEmailAndPassword(auth, email, pw);
+      await updateProfile(c.user, { displayName: name });
+      await setDoc(doc(db, "profiles", c.user.uid), { name, email: c.user.email, phone, consent: { v: POLICY_V, at: serverTimestamp() }, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      await sendEmailVerification(c.user);
+    })();
+    await signupP;
+  } catch (err) { showErr(err); } finally { signupP = null; }
+};
+$("gBtn").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (err) { showErr(err); } };
+$("out").onclick = () => signOut(auth);
+$("vOut").onclick = () => signOut(auth);
+const vMsg = t => { const b = $("vErr"); b.textContent = t; b.classList.toggle("hidden", !t); };
+async function checkVerified(silent) {
+  const u = auth.currentUser; if (!u) return;
+  try {
+    await u.reload();
+    if (!u.emailVerified) { if (!silent) vMsg("Ainda não confirmado. Clique no link do e-mail e tente de novo."); return; }
+    await u.getIdToken(true); vMsg(""); await enter(u);
+  } catch (e) { if (!silent) vMsg(msgs[e.code] || "Não foi possível verificar agora."); }
+}
+$("vOk").onclick = () => checkVerified(false);
+window.addEventListener("focus", () => { if (!$("verify").classList.contains("hidden")) checkVerified(true); });
+$("vRe").onclick = async () => {
+  const b = $("vRe"); b.disabled = true;
+  try { await sendEmailVerification(auth.currentUser); vMsg("E-mail reenviado."); } catch (e) { vMsg(msgs[e.code] || "Não foi possível reenviar agora."); }
+  let t = 60; const iv = setInterval(() => { b.textContent = t > 0 ? `Reenviar (${t}s)` : "Reenviar e-mail"; if (t-- <= 0) { clearInterval(iv); b.disabled = false; } }, 1000);
+};
+
+/* ---------- estado ---------- */
+let fresh = true, seen = new Set(), uid = null, pets = [], petId = null, records = [], tab = "vacina", unsubPets = null, unsubRec = null;
+const TABS = {
+  vacina: { label: "Vacinas", title: "Vacinas", sub: "Registre cada dose e quando é a próxima.", name: "Vacina (toque para escolher)", ph: "Ex.: V11", d1: "Data da vacinação", d2: "Data da revacinação" },
+  vermifugo: { label: "Vermífugos", title: "Vermífugos", sub: "Controle das vermifugações.", name: "Vermífugo e marca", ph: "Ex.: Chemital", d1: "Data da aplicação", d2: "Próxima dose (opcional)" },
+  antipulgas: { label: "Antipulgas e carrapatos", title: "Antipulgas e carrapatos", sub: "Proteção contra pulgas e carrapatos.", name: "Produto e marca (toque num produto ou digite o seu)", ph: "Ex.: NexGard", d1: "Data da aplicação", d2: "Próxima aplicação (opcional)" },
+  peso: { label: "Peso", title: "Peso", sub: "Acompanhe o peso ao longo do tempo.", d1: "Data da pesagem" }
+};
+const QUICK = {
+  vacina: [["+21 dias", "d21"], ["+1 ano", "y1"]],
+  vermifugo: [["+15 dias", "d15"], ["+30 dias", "d30"], ["+3 meses", "m3"]],
+  antipulgas: [["+30 dias", "d30"], ["+35 dias", "d35"], ["+45 dias", "d45"]]
+};
+const PUPPY = [
+  { k: "verm4", w: 4, tab: "vermifugo", name: "", label: "Vermífugo" },
+  { k: "poli1", w: 6, tab: "vacina", name: "", label: "Polivalente, 1ª dose" },
+  { k: "poli2", w: 9, tab: "vacina", name: "", label: "Polivalente, 2ª dose" },
+  { k: "poli3", w: 12, tab: "vacina", name: "", label: "Polivalente, 3ª dose" },
+  { k: "raiva", w: 12, tab: "vacina", name: "Antirrábica ", label: "Antirrábica (dose única)" }
+];
+let CAT = [], pending = null;
+const VAC_DEF = {
+  cao: [{ n: "V8", d: 21 }, { n: "V10", d: 21 }, { n: "V11", d: 21 }, { n: "V12", d: 21 }, { n: "Antirrábica", d: 365 }],
+  gato: [{ n: "V3", d: 21 }, { n: "V4", d: 21 }, { n: "V5", d: 21 }, { n: "Antirrábica", d: 365 }]
+};
+let VAC = JSON.parse(JSON.stringify(VAC_DEF));
+const addMonths = (iso, n) => { const d = new Date(iso + "T12:00:00"), day = d.getDate(); d.setMonth(d.getMonth() + n); if (d.getDate() !== day) d.setDate(0); return d.toISOString().slice(0, 10); };
+const today = () => new Date().toISOString().slice(0, 10);
+const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const fmt = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join("/") : "";
+
+const show = id => ["auth", "verify", "app"].forEach(x => $(x).classList.toggle("hidden", x !== id));
+const migrating = new Set();
+let watchedId = null;
+onAuthStateChanged(auth, async u => {
+  if (!u) {
+    if (unsubPets) unsubPets(); if (unsubRec) unsubRec();
+    if (unsubNt) unsubNt(); unsubNt = null; unsubPets = unsubRec = null; uid = null; profile = null; show("auth"); return;
+  }
+  if (signupP) await signupP.catch(() => {});
+  if (!u.emailVerified) { $("vmail").textContent = u.email; show("verify"); return; }
+  await enter(u);
+});
+
+async function loadProfile(u) {
+  const s = await getDoc(doc(db, "profiles", u.uid));
+  if (s.exists() && s.data().name && s.data().phone) {
+    const d0 = s.data();
+    return d0.consent && d0.consent.v === POLICY_V ? { uid: u.uid, ...d0 } : askConsent(u, d0);
+  }
+  return new Promise(res => {
+    $("cn").value = u.displayName || ""; $("cp").value = ""; $("cc").checked = false;
+    $("profDlg").oncancel = e => e.preventDefault();
+    $("profDlg").showModal();
+    $("profForm").onsubmit = async e => {
+      e.preventDefault();
+      const d = { name: $("cn").value.trim(), email: u.email, phone: digits($("cp").value), consent: { v: POLICY_V, at: serverTimestamp() }, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+      if (!$("cc").checked) return alert("Aceite a Política de Privacidade para continuar.");
+      if (d.name.length < 3 || !okPhone(d.phone)) return alert("Informe seu nome completo e um telefone válido com DDD.");
+      await setDoc(doc(db, "profiles", u.uid), d);
+      $("profDlg").close(); res({ uid: u.uid, ...d });
+    };
+  });
+}
+
+async function enter(u) {
+  if (unsubPets) unsubPets(); if (unsubRec) unsubRec();
+  unsubRec = null; watchedId = null; uid = u.uid; petId = null; pets = []; records = [];
+  if (uid !== ADMIN) localStorage.removeItem(CK);
+  try { if (!profile || profile.uid !== uid) profile = await loadProfile(u); }
+  catch (e) { console.error(e); profile = { uid, name: u.displayName || u.email || "" }; }
+  if (!profile) return;
+  show("app");
+  $("who").textContent = (profile.name || "").split(" ")[0];
+  $("admBtn").classList.toggle("hidden", uid !== ADMIN);
+  setView("home");
+  unsubPets = onSnapshot(query(collection(db, "users", uid, "pets"), orderBy("createdAt")), s => {
+    pets = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (!pets.find(p => p.id === petId)) petId = pets[0]?.id || null;
+    renderPets(); watchRecords();
+    pets.filter(p => !p.due && !migrating.has(p.id)).forEach(migrate);
+    runNotifs();
+  });
+  setTimeout(askInstall, 1500);
+  loadCat(); loadVac(); listenNotices();
+  setTimeout(askNotif, 4500);
+}
+
+const normVac = (a, def) => Array.isArray(a) ? a.map(x => ({ n: String((x && x.n) || "").slice(0, 40), d: Math.min(730, Math.max(1, Number(x && x.d) || 21)) })).filter(x => x.n).slice(0, 30) : def;
+async function loadVac() {
+  try { const c = JSON.parse(localStorage.getItem("pet_vac_v2")); if (c && c.v) { VAC = { cao: normVac(c.v.cao, VAC_DEF.cao), gato: normVac(c.v.gato, VAC_DEF.gato) }; if (Date.now() - c.at < 43200000) return; } } catch (e) {}
+  try {
+    const sn = await getDoc(doc(db, "config", "vacinas")), d = sn.exists() ? sn.data() : {};
+    VAC = { cao: normVac(d.cao, VAC_DEF.cao), gato: normVac(d.gato, VAC_DEF.gato) };
+    localStorage.setItem("pet_vac_v2", JSON.stringify({ at: Date.now(), v: VAC }));
+    if (petId && $("rn") && !$("rn").value) renderPanel();
+  } catch (e) {}
+}
+async function loadCat() {
+  try { const c = JSON.parse(localStorage.getItem("pet_cat_v2")); if (c && Array.isArray(c.items)) { CAT = normCat(c.items); if (Date.now() - c.at < 43200000) return; } } catch (e) {}
+  try {
+    const sn = await getDoc(doc(db, "config", "antipulgas"));
+    CAT = sn.exists() ? normCat(sn.data().items) : [];
+    localStorage.setItem("pet_cat_v2", JSON.stringify({ at: Date.now(), items: CAT }));
+    const pr = $("prods"); if (pr) pr.innerHTML = prodBtns();
+  } catch (e) {}
+}
+
+/* resumo para o painel admin (1 doc por animal, sem precisar ler os registros) */
+function summarize(recs) {
+  const o = { counts: {}, due: {}, last: {} };
+  for (const t of Object.keys(TABS)) {
+    const rs = recs.filter(r => r.type === t), lt = {};
+    rs.forEach(r => { const k = r.name.trim().toLowerCase(); if (!lt[k] || r.date > lt[k].date) lt[k] = r; });
+    o.counts[t] = rs.length;
+    o.due[t] = Object.values(lt).map(r => r.nextDate).filter(Boolean).sort()[0] || "";
+    o.last[t] = rs.reduce((m, r) => r.date > m ? r.date : m, "");
+  }
+  return o;
+}
+async function pushIdx(id, p, recs, deleted = false) {
+  if (deleted) return setDoc(doc(db, "petsIndex", id), { ownerUid: uid, deleted: true, updatedAt: serverTimestamp() });
+  const sm = summarize(recs);
+  await setDoc(doc(db, "petsIndex", id), { ownerUid: uid, name: p.name, species: p.species, birth: p.birth || "", ...sm, deleted: false, updatedAt: serverTimestamp() });
+  await setDoc(doc(db, "users", uid, "pets", id), { due: sm.due }, { merge: true }).catch(() => {});
+}
+async function migrate(p) {
+  migrating.add(p.id);
+  try {
+    const s = await getDocs(collection(db, "users", uid, "pets", p.id, "records"));
+    await pushIdx(p.id, p, s.docs.map(d => d.data()));
+    await setDoc(doc(db, "users", uid, "pets", p.id), { idx: true }, { merge: true });
+  } catch (e) { console.error(e); }
+}
+
+function watchRecords() {
+  if (watchedId === petId && (unsubRec || !petId)) return;
+  watchedId = petId;
+  if (unsubRec) unsubRec(); records = [];
+  if (!petId) return renderContent();
+  unsubRec = onSnapshot(collection(db, "users", uid, "pets", petId, "records"), s => {
+    records = s.docs.map(d => ({ id: d.id, ...d.data() })); renderContent();
+  });
+}
+
+/* ---------- pets ---------- */
+function renderPets() {
+  $("pets").innerHTML = pets.map(p => `<button class="pet ${p.id === petId ? "on" : ""}" data-id="${p.id}">${petIco(p.species, 18)}${esc(p.name)}</button>`).join("");
+  $("pets").querySelectorAll(".pet").forEach(b => b.onclick = () => { petId = b.dataset.id; fresh = true; renderPets(); watchRecords(); });
+  $("empty").classList.toggle("hidden", pets.length > 0);
+  $("content").classList.toggle("hidden", pets.length === 0);
+}
+let editing = null;
+$("addPet").onclick = () => { editing = null; $("petForm").reset(); $("petDlg").showModal(); };
+$("editPet").onclick = () => {
+  const p = pets.find(x => x.id === petId); if (!p) return;
+  editing = p.id; $("petT").textContent = "Editar pet";
+  $("pn").value = p.name; $("ps").value = p.species; $("pb").value = p.birth || ""; $("petDlg").showModal();
+};
+$("petDlg").addEventListener("close", () => { editing = null; $("petT").textContent = "Novo pet"; });
+$("petForm").onsubmit = async () => {
+  const data = { name: $("pn").value.trim(), species: $("ps").value, birth: $("pb").value || "" };
+  const ed = editing; $("petForm").reset();
+  if (ed) {
+    await setDoc(doc(db, "users", uid, "pets", ed), data, { merge: true });
+    await pushIdx(ed, data, records); renderContent(); return;
+  }
+  const ref = doc(collection(db, "users", uid, "pets")); petId = ref.id;
+  await setDoc(ref, { ...data, idx: true, due: { vacina: "", vermifugo: "", antipulgas: "", peso: "" }, createdAt: serverTimestamp() });
+  await pushIdx(ref.id, data, []);
+};
+$("delPet").onclick = async () => {
+  const p = pets.find(x => x.id === petId); if (!p) return;
+  if (!confirm(`Excluir ${p.name} e todo o histórico dele?`)) return;
+  const snap = await getDocs(collection(db, "users", uid, "pets", petId, "records"));
+  await pushIdx(petId, p, [], true);
+  await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+  await deleteDoc(doc(db, "users", uid, "pets", petId));
+};
+
+/* ---------- conteúdo ---------- */
+function monthsBetween(b, d) {
+  const x = new Date(b + "T12:00:00"), y = new Date(d + "T12:00:00");
+  let m = (y.getFullYear() - x.getFullYear()) * 12 + y.getMonth() - x.getMonth();
+  if (y.getDate() < x.getDate()) m--;
+  return m;
+}
+const nrm = v => (v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const isRab = r => r.step === "raiva" || /rabica|raiva/.test(nrm(r.name));
+const isPoli = r => r.type === "vacina" && !isRab(r) && ((r.step || "").startsWith("poli") || /^v\d+\b/.test(nrm(r.name)) || /polivalente/.test(nrm(r.name)));
+function doneFor(k) {
+  const by = (a, b) => a.date.localeCompare(b.date);
+  const pol = records.filter(isPoli).sort(by);
+  if (k === "poli1") return pol[0];
+  if (k === "poli2") return pol[1];
+  if (k === "poli3") return pol[2];
+  if (k === "raiva") return records.filter(r => r.type === "vacina" && isRab(r)).sort(by)[0];
+  if (k === "verm4") return records.filter(r => r.type === "vermifugo").sort(by)[0];
+}
+const matchVac = (name, list) => {
+  const t = nrm(name); let best = -1;
+  list.forEach((e, i) => { const k = nrm(e.n); if ((t === k || t.startsWith(k + " ")) && (best < 0 || k.length > nrm(list[best].n).length)) best = i; });
+  return best;
+};
+const vkey = (v, list) => { const i = matchVac(v, list); return i >= 0 ? nrm(list[i].n) : nrm(v); };
+const vacList = sp => sp === "Cachorro" ? VAC.cao : sp === "Gato" ? VAC.gato : [];
+const dTxt = n => n === 365 ? "1 ano" : `${n} dias`;
+const normCat = a => (Array.isArray(a) ? a : []).map(x => typeof x === "string" ? { n: x, m: [], d: 0 } : { n: String((x && x.n) || ""), m: Array.isArray(x && x.m) ? x.m.map(String) : [], d: Number(x && x.d) || 0 }).filter(x => x.n).slice(0, 100);
+const prodBtns = () => CAT.map((c, i) => `<button type="button" class="chip" data-prod="${i}">${esc(c.n)}</button>`).join("");
+function askModel(it, cb) {
+  $("modT").textContent = it.n;
+  $("modBtns").innerHTML = it.m.map((m, i) => `<button type="button" class="mbtn" data-i="${i}">${esc(m)}</button>`).join("");
+  $("modBtns").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; $("modDlg").close(); cb(it.m[b.dataset.i]); };
+  $("modDlg").showModal();
+}
+const petIco = (sp, px) => sp === "Cachorro" ? `<span class="emo" style="font-size:${px}px">🐶</span>` : sp === "Gato" ? `<span class="emo" style="font-size:${px}px">🐱</span>` : `<svg class="paw" style="font-size:${px}px"><use href="#paw"/></svg>`;
+function suggestVac(name, date, step) {
+  const p = pets.find(x => x.id === petId), list = vacList(p && p.species);
+  const i = matchVac(name, list), e = i >= 0 ? list[i] : null, t = nrm(name);
+  const mk = (n, why) => ({ d: n === 365 ? addMonths(date, 12) : addDays(date, n), why });
+  if (step === "raiva" || /rabica|raiva/.test(t)) { const n = (e && e.d) || 365; return mk(n, `Antirrábica: próxima em ${dTxt(n)}.`); }
+  const n21 = (e && e.d) || 21;
+  if (p && p.species === "Cachorro") {
+    if (!p.birth) return mk(n21, `Sugerida: ${dTxt(n21)}. Informe o nascimento do pet para calcular pela idade.`);
+    if (monthsBetween(p.birth, date) >= 12) return mk(365, "Cão com mais de 1 ano: 1 ano entre as doses.");
+  }
+  const prev = isPoli({ type: "vacina", name, step })
+    ? records.filter(r => isPoli(r) && r.date <= date).length
+    : records.filter(r => r.type === "vacina" && r.date <= date && vkey(r.name, list) === vkey(name, list)).length;
+  const dose = step ? ({ poli1: 1, poli2: 2, poli3: 3 }[step] || 1) : prev + 1;
+  return dose < 3 ? mk(n21, `Dose ${dose}: próxima em ${dTxt(n21)}.`) : mk(365, "Após a 3ª dose: próxima em 1 ano.");
+}
+function scheduleHtml(p) {
+  if (!p || p.species !== "Cachorro" || !p.birth) return "";
+  const t = today(), mo = monthsBetween(p.birth, t);
+  if (mo < 0 || mo >= 12) return "";
+  const lim = addDays(t, 7), first = doneFor("poli1");
+  if (PUPPY.every(x => doneFor(x.k))) return "";
+  const rows = PUPPY.map(s => {
+    const due = addDays(p.birth, s.w * 7), rec = doneFor(s.k), locked = (s.k === "poli2" || s.k === "poli3") && !first && !rec;
+    const tag = rec ? `<span class="badge b-ok">Feito em ${fmt(rec.date)}</span>`
+      : locked ? `<span class="badge b-idle">Aguardando 1ª dose</span>`
+      : due < t ? `<span class="badge b-late">Atrasada</span>`
+      : due <= lim ? `<span class="badge b-soon">Em breve</span>`
+      : `<span class="badge b-idle">Programada</span>`;
+    return `<div class="srow"><div><b>${s.label}</b><div class="note">${s.w} semanas · ${fmt(due)}</div></div><div>${tag}${rec || locked ? "" : `<button type="button" class="chip" data-step="${s.k}" style="margin-left:8px">Registrar</button>`}</div></div>`;
+  }).join("");
+  return `<div class="sched"><h4>Cronograma do filhote</h4><p class="hint" style="margin:0 0 6px">Datas calculadas a partir do nascimento.</p>${rows}</div>`;
+}
+const ico = sp => sp === "Gato" ? "cat" : sp === "Cachorro" ? "dog" : "paw";
+function ageText(b) {
+  const bd = new Date(b + "T12:00:00"), n = new Date();
+  if (bd > n) return "";
+  let m = (n.getFullYear() - bd.getFullYear()) * 12 + n.getMonth() - bd.getMonth();
+  if (n.getDate() < bd.getDate()) m--;
+  if (m < 6) { const w = Math.floor((n - bd) / 604800000); return w < 1 ? "menos de 1 semana" : `${w} ${w === 1 ? "semana" : "semanas"}`; }
+  const y = Math.floor(m / 12), mm = m % 12, o = [];
+  if (y) o.push(`${y} ${y === 1 ? "ano" : "anos"}`);
+  if (mm) o.push(`${mm} ${mm === 1 ? "mês" : "meses"}`);
+  return o.join(" e ");
+}
+function renderContent() {
+  const p = pets.find(x => x.id === petId); if (!p) return;
+  $("pName").textContent = p.name; $("pLogo").innerHTML = petIco(p.species, 30);
+  const lw = records.filter(x => x.type === "peso").sort((a, b) => b.date.localeCompare(a.date))[0];
+  $("pInfo").innerHTML = [esc(p.species), p.birth ? esc(ageText(p.birth)) : "", p.birth ? "Nasc. " + fmt(p.birth) : "", lw ? esc(lw.name) : ""].filter(Boolean).map(x => `<span class="pill">${x}</span>`).join("");
+  $("tabs").innerHTML = Object.entries(TABS).map(([k, t]) => {
+    const n = records.filter(r => r.type === k).length;
+    return `<button class="${k === tab ? "on" : ""}" data-t="${k}"><svg class="paw ti"><use href="#i-${k}"/></svg><b class="lg">${t.label}</b><b class="sm">${t.label.split(" ")[0]}</b><span>${n} ${n === 1 ? "registro" : "registros"}</span></button>`;
+  }).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; fresh = true; renderContent(); });
+  renderPanel();
+}
+
+function status(next) {
+  if (!next) return "";
+  const t = today();
+  if (next < t) return `<span class="badge b-late">Atrasada</span>`;
+  if (next <= addDays(t, 7)) return `<span class="badge b-soon">Em breve</span>`;
+  return `<span class="badge b-ok">Em dia</span>`;
+}
+
+function renderPanel() {
+  const T = TABS[tab], isV = tab === "vacina", isW = tab === "peso";
+  const vlist = isV ? vacList((pets.find(x => x.id === petId) || {}).species) : [];
+  const vlocked = isV && vlist.length > 0;
+  const nameChips = isV ? `<div class="chips" style="margin:0 0 8px">${vlist.map((v, i) => `<button type="button" class="chip vbtn" data-v="${i}">${esc(v.n)}</button>`).join("")}</div>`
+    : tab === "antipulgas" ? `<div class="chips" id="prods" style="margin:0 0 8px">${prodBtns()}</div>` : "";
+  const list = records.filter(r => r.type === tab).sort((a, b) => b.date.localeCompare(a.date));
+  const lat = new Set(), sn = new Set();
+  list.forEach(r => { const k = r.name.trim().toLowerCase(); if (!sn.has(k)) { sn.add(k); lat.add(r.id); } });
+  if (fresh) seen.clear();
+  let n = 0; const cls = r => { if (seen.has(r.id)) return ""; seen.add(r.id); return "in"; };
+  $("panel").className = "panel" + (fresh ? " pop" : ""); fresh = false;
+  $("panel").innerHTML = `
+    <h3>${T.title}</h3><p class="sub">${T.sub}</p>
+    ${isV ? scheduleHtml(pets.find(x => x.id === petId)) : ""}
+    <form id="rf"><div class="grid">
+      ${isW ? `<div class="field"><label>Peso (kg)</label><input id="rn" type="number" step="0.01" min="0.01" max="500" inputmode="decimal" required placeholder="Ex.: 12.5"></div>` : `<div class="field full"><label>${T.name}</label>${nameChips}<input id="rn" ${vlocked ? 'readonly placeholder="Toque em uma vacina acima"' : `required maxlength="60" placeholder="${T.ph}"`}></div>`}
+      <div class="field"><label>${T.d1}</label><input id="rd" type="date" required value="${today()}"></div>
+      ${isW ? `<input id="rx" type="hidden">` : `<div class="field"><label>${T.d2}</label><input id="rx" type="date" ${isV && !vlocked ? "required" : ""}>
+        <div class="chips" style="margin:8px 0 0">${QUICK[tab].map(([l, k]) => `<button type="button" class="chip" data-q="${k}">${l}</button>`).join("")}</div>
+        <div class="callout" id="rh"></div></div>`}
+      <div class="field full"><label>Observações (opcional)</label><input id="ro" maxlength="200" placeholder="Lote, veterinário, peso..."></div>
+    </div><button class="btn">Adicionar</button></form>
+    <div class="list"><h4>Histórico</h4>
+      ${list.length ? list.map(r => `
+        <div style="--i:${n++}" class="item ${cls(r)} ${lat.has(r.id) && r.nextDate && r.nextDate < today() ? "late" : ""}">
+          <div class="info"><b>${esc(r.name)}</b>
+            <div class="dates"><span><em>${isV ? "Vacinada em" : isW ? "Pesado em" : "Aplicado em"}</em> ${fmt(r.date)}</span>${r.nextDate ? `<span><em>Próxima</em> ${fmt(r.nextDate)}</span>` : ""}</div>
+            ${r.notes ? `<div class="note">${esc(r.notes)}</div>` : ""}${lat.has(r.id) ? status(r.nextDate) : ""}</div>
+          <button class="x" title="Excluir" data-id="${r.id}">&times;</button>
+        </div>`).join("") : `<div class="none">Nada por aqui ainda.</div>`}
+    </div>`;
+  const rd = $("rd"), rx = $("rx"), rn = $("rn"); let manual = false, curStep = "", curDays = 0, curProd = "", curQ = null;
+  const setNote = why => {
+    const el = $("rh"); if (!el) return;
+    el.innerHTML = rx.value ? `<b>Próxima dose: ${fmt(rx.value)}</b><span>${esc(why)}</span>` : `<b>Sem data pré-selecionada</b><span>${esc(why)}</span>`;
+  };
+  const guide = tab === "vermifugo" ? "Toque em 15 dias, 30 dias ou 3 meses para pré-selecionar a data, ou escolha no calendário." : "Toque num produto com prazo cadastrado ou nos botões de dias, ou escolha no calendário.";
+  const calc = k => k[0] === "d" ? addDays(rd.value, Number(k.slice(1))) : addMonths(rd.value, k[0] === "m" ? Number(k.slice(1)) : 12 * Number(k.slice(1)));
+  const sync = () => {
+    if (manual || !rd.value) return;
+    if (curQ) { rx.value = calc(curQ.k); setNote(`${curQ.l} depois da aplicação (botão escolhido). Você pode alterar a data.`); return; }
+    if (isV) {
+      if (vlocked && !rn.value.trim()) { rx.value = ""; setNote("Escolha a vacina acima para calcular a data."); return; }
+      const sg = suggestVac(rn.value, rd.value, curStep); rx.value = sg.d; setNote(sg.why);
+    } else if (tab === "antipulgas" && curDays) { rx.value = addDays(rd.value, curDays); setNote(`${curDays} dias depois, padrão do produto. Você pode alterar a data.`); }
+    else if (!rx.value) setNote(guide);
+  };
+  const markV = () => { const i = matchVac(rn.value, vlist); $("panel").querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", Number(b.dataset.v) === i)); };
+  rd.oninput = sync; rx.oninput = () => { manual = true; setNote("Data escolhida por você."); };
+  rn.oninput = () => { if (curProd && !rn.value.startsWith(curProd)) curDays = 0; markV(); sync(); };
+  $("panel").querySelectorAll("[data-v]").forEach(b => b.onclick = () => { rn.value = vlist[b.dataset.v].n; manual = false; markV(); sync(); });
+  if (tab === "antipulgas") $("prods").onclick = e => {
+    const b = e.target.closest("[data-prod]"); if (!b) return;
+    const it = CAT[b.dataset.prod]; if (!it) return;
+    const apply = m => { rn.value = m ? `${it.n} ${m}` : it.n; curProd = it.n; curDays = it.d || 0; curQ = null; manual = false; sync(); rn.focus(); };
+    if (it.m.length) askModel(it, apply); else apply("");
+  };
+  $("panel").querySelectorAll("[data-q]").forEach(b => b.onclick = () => { curQ = { k: b.dataset.q, l: b.textContent.replace("+", "") }; manual = false; sync(); });
+  $("panel").querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const st = PUPPY.find(x => x.k === b.dataset.step);
+    pending = { tab: st.tab, name: st.name, step: st.k };
+    if (tab !== st.tab) { tab = st.tab; fresh = true; renderContent(); } else renderPanel();
+  });
+  if (pending && pending.tab === tab) {
+    curStep = pending.step;
+    if (vlocked) { const e = pending.step === "raiva" ? vlist.find(x => /rabica|raiva/.test(nrm(x.n))) : null; rn.value = e ? e.n : ""; markV(); }
+    else { rn.value = pending.name; rn.focus(); }
+    pending = null;
+    $("rf").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  sync();
+  $("rf").onsubmit = async e => {
+    e.preventDefault();
+    if (vlocked && !rn.value.trim()) { $("rh").innerHTML = "<b>Escolha a vacina</b><span>Toque em uma das vacinas acima.</span>"; $("rh").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const raw = $("rn").value.trim(), kg = isW ? Number(raw) : 0;
+    const rec = { type: tab, name: kg ? `${String(kg).replace(".", ",")} kg` : raw, ...(kg ? { kg } : {}), ...(curStep ? { step: curStep } : {}), date: rd.value, nextDate: rx.value || "", notes: $("ro").value.trim() };
+    const p = pets.find(x => x.id === petId), id = petId, prev = records;
+    await addDoc(collection(db, "users", uid, "pets", id, "records"), { ...rec, createdAt: serverTimestamp() });
+    await pushIdx(id, p, prev.concat([rec]));
+  };
+  $("panel").querySelectorAll(".x").forEach(b => b.onclick = async () => {
+    if (!confirm("Excluir este registro?")) return;
+    b.closest(".item").classList.add("out");
+    const id = petId, rid = b.dataset.id, p = pets.find(x => x.id === id), rest = records.filter(r => r.id !== rid);
+    setTimeout(async () => { await deleteDoc(doc(db, "users", uid, "pets", id, "records", rid)); await pushIdx(id, p, rest); }, 260);
+  });
+}
+
+/* ---------- admin ---------- */
+const CK = "pet_adm_v2";
+let lastLate = [], unsubNt = null;
+let A = null, aTab = "users", shown = 40, recCache = {}, qT;
+const norm = v => (v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const ms = x => (x && x.toMillis ? x.toMillis() : 0);
+const LBL = { vacina: "Vacina atrasada", vermifugo: "Vermífugo atrasado", antipulgas: "Antipulgas atrasado" };
+const loadA = () => { try { A = JSON.parse(localStorage.getItem(CK)); } catch (e) {} A = A || { u: {}, p: {}, tu: 0, tp: 0, at: 0, n: 0 }; Object.keys(A.p).forEach(k => { if (!/^[A-Za-z0-9]{20}$/.test(k)) delete A.p[k]; }); };
+$("admBtn").onclick = () => setView(view === "admin" ? "home" : "admin");
+function setView(v) {
+  view = v;
+  $("home").classList.toggle("hidden", v !== "home"); $("admin").classList.toggle("hidden", v !== "admin");
+  $("admBtn").textContent = v === "admin" ? "Voltar" : "Administração";
+  if (v === "admin" && uid === ADMIN) { if (!A) loadA(); admTab(); if (Date.now() - A.at > 600000) admSync(); }
+}
+$("syncBtn").onclick = () => admSync(true);
+$("aU").onclick = () => { aTab = "users"; shown = 40; admTab(); };
+$("aP").onclick = () => { aTab = "pets"; shown = 40; admTab(); };
+$("aM").onclick = () => { aTab = "msgs"; admTab(); };
+
+/* sincronização incremental: só lê o que mudou desde a última vez (mínimo 1 leitura por consulta) */
+async function admSync(force) {
+  const b = $("syncBtn"); b.disabled = true; b.textContent = "Atualizando...";
+  try {
+    let n = 0;
+    const g = (col, from) => getDocs(query(collection(db, col), where("updatedAt", ">", Timestamp.fromMillis(from)), orderBy("updatedAt")));
+    const su = await g("profiles", A.tu);
+    su.forEach(d => { const x = d.data(); A.tu = Math.max(A.tu, ms(x.updatedAt)); n++; if (x.deleted) { delete A.u[d.id]; return; } A.u[d.id] = { name: String(x.name || "").slice(0, 80), email: String(x.email || "").slice(0, 120), phone: digits(String(x.phone || "")).slice(0, 13) }; });
+    const sp = await g("petsIndex", A.tp);
+    sp.forEach(d => {
+      const x = d.data(); A.tp = Math.max(A.tp, ms(x.updatedAt)); n++;
+      if (!/^[A-Za-z0-9]{20}$/.test(d.id)) return;
+      if (x.deleted) delete A.p[d.id]; else A.p[d.id] = { o: x.ownerUid, name: x.name, sp: x.species, c: x.counts || {}, d: x.due || {}, l: x.last || {} };
+    });
+    if (force || !A.m) {
+      const m = await getDoc(doc(db, "config", "messages")); n++;
+      A.m = m.exists() ? { vacina: m.data().vacina, vermifugo: m.data().vermifugo, antipulgas: m.data().antipulgas } : {};
+    }
+    A.n = Math.max(n, 2); A.at = Date.now();
+    localStorage.setItem(CK, JSON.stringify(A));
+  } catch (e) { alert("Não foi possível atualizar: " + (e.code || e.message)); }
+  b.disabled = false; b.textContent = "Atualizar"; admRender();
+}
+
+function admTab() {
+  $("aU").classList.toggle("on", aTab === "users"); $("aP").classList.toggle("on", aTab === "pets"); $("aM").classList.toggle("on", aTab === "msgs");
+  $("aPanel").className = "panel pop";
+  if (aTab === "msgs") { renderMsgs(); return; }
+  $("aPanel").innerHTML = aTab === "users"
+    ? `<div class="field"><label>Buscar tutor</label><input id="q" placeholder="Nome, e-mail ou telefone" autocomplete="off"></div><div id="res" class="list" style="margin-top:0"></div>`
+    : `<div class="grid"><div class="field full"><label>Buscar animal ou tutor</label><input id="q" placeholder="Nome do animal, nome ou telefone do tutor" autocomplete="off"></div>
+       <div class="field"><label>Espécie</label><select id="fs"><option value="">Todas</option><option>Cachorro</option><option>Gato</option><option>Outro</option></select></div>
+       <div class="field"><label>Situação</label><select id="ft"><option value="">Todas</option><option value="any">Qualquer item atrasado</option><option value="vacina">Vacina atrasada</option><option value="vermifugo">Vermífugo atrasado</option><option value="antipulgas">Antipulgas atrasado</option><option value="soon">Vence em 7 dias</option><option value="novac">Sem vacinas registradas</option></select></div></div>
+       <div id="res" class="list" style="margin-top:0"></div>`;
+  $("q").oninput = () => { clearTimeout(qT); qT = setTimeout(() => { shown = 40; admRender(); }, 150); };
+  ["fs", "ft"].forEach(i => $(i) && ($(i).onchange = () => { shown = 40; admRender(); }));
+  $("res").onclick = e => {
+    const b = e.target.closest("[data-pet]"); if (b) openPet(b.dataset.pet);
+    const w = e.target.closest("[data-wa]"); if (w) openWa(w.dataset.wa);
+    const nt = e.target.closest("[data-nt]"); if (nt) sendNotice(nt.dataset.nt, false);
+    if (e.target.closest("[data-ntall]")) sendAll();
+    if (e.target.closest("[data-more]")) { shown += 40; admRender(); }
+  };
+  admRender();
+}
+
+function admRender() {
+  if (!A) return;
+  const t = today(), lim = addDays(t, 7);
+  const pets = Object.entries(A.p).map(([id, p]) => ({ id, ...p }));
+  const users = Object.entries(A.u).map(([id, u]) => ({ id, ...u }));
+  const isLate = (p, k) => p.d && p.d[k] && p.d[k] < t;
+  const anyLate = p => Object.keys(TABS).some(k => isLate(p, k));
+  $("stats").innerHTML = [["Tutores", users.length], ["Animais", pets.length], ["Com atraso", pets.filter(anyLate).length], ["Vacina atrasada", pets.filter(p => isLate(p, "vacina")).length]]
+    .map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  $("syncInfo").textContent = A.at ? `Atualizado em ${new Date(A.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${A.n} leituras` : "Ainda não sincronizado";
+  const res = $("res"); if (!res) return;
+  const q = $("q").value.trim(), qn = norm(q), qd = digits(q), phoneHit = u => qd.length >= 3 && (u?.phone || "").includes(qd);
+  const more = l => l.length > shown ? `<button class="btn soft more" data-more>Mostrar mais (${l.length - shown})</button>` : "";
+  const tel = u => u.phone ? `<a class="tel" href="tel:+55${digits(u.phone)}">${fmtPhone(u.phone)}</a>` : "sem telefone";
+  if (aTab === "users") {
+    const by = {}; pets.forEach(p => (by[p.o] = by[p.o] || []).push(p));
+    const l = users.filter(u => !q || norm(u.name).includes(qn) || norm(u.email).includes(qn) || phoneHit(u)).sort((a, b) => norm(a.name).localeCompare(norm(b.name)));
+    res.innerHTML = l.slice(0, shown).map(u => {
+      const ps = by[u.id] || [];
+      return `<div class="item"><div class="info"><b>${esc(u.name)}</b><div class="note">${esc(u.email)} · ${tel(u)}</div>
+        <div class="chips">${ps.length ? ps.map(p => `<button class="chip ${anyLate(p) ? "late" : ""}" data-pet="${p.id}">${esc(p.name)} · ${esc(p.sp)}</button>`).join("") : `<span class="note">Nenhum animal cadastrado</span>`}</div></div></div>`;
+    }).join("") + more(l) || `<div class="none">Nenhum tutor encontrado.</div>`;
+  } else {
+    const sp = $("fs").value, st = $("ft").value;
+    const l = pets.filter(p => {
+      if (sp && p.sp !== sp) return false;
+      const o = A.u[p.o];
+      if (q && !(norm(p.name).includes(qn) || norm(o?.name).includes(qn) || phoneHit(o))) return false;
+      if (st === "any") return anyLate(p);
+      if (LBL[st]) return isLate(p, st);
+      if (st === "soon") return Object.values(p.d || {}).some(v => v && v >= t && v <= lim);
+      if (st === "novac") return !(p.c && p.c.vacina);
+      return true;
+    }).sort((a, b) => norm(a.name).localeCompare(norm(b.name)));
+    lastLate = l.filter(anyLate);
+    const bulk = (LBL[st] || st === "any") && lastLate.length ? `<button class="btn soft more" style="margin:0 0 12px" data-ntall>Notificar todos os atrasados (${lastLate.length})</button>` : "";
+    res.innerHTML = bulk + l.slice(0, shown).map(p => {
+      const o = A.u[p.o] || {}, late = Object.keys(LBL).filter(k => isLate(p, k));
+      const bd = late.length ? late.map(k => `<span class="badge b-late">${LBL[k]}</span>`).join("") : (Object.keys(LBL).some(k => p.c && p.c[k]) ? `<span class="badge b-ok">Em dia</span>` : `<span class="badge b-soon">Sem registros</span>`);
+      return `<div class="item"><div class="info">${petIco(p.sp, 18)} <b>${esc(p.name)}</b> <span class="brandtag">· ${esc(p.sp)}</span>
+        <div class="note">Tutor: ${esc(o.name || "?")} · ${tel(o)}</div><div class="badges">${bd}</div>${waBtns(p)}</div><button class="btn soft" data-pet="${p.id}">Ver</button></div>`;
+    }).join("") + more(l) || `<div class="none">Nenhum animal encontrado.</div>`;
+  }
+}
+
+/* registros de um animal: só são lidos quando o admin abre o animal */
+async function openPet(id) {
+  const p = A.p[id], o = A.u[p.o] || {};
+  const head = `<p class="note">${esc(p.sp)} · Tutor: ${esc(o.name || "?")} · ${fmtPhone(o.phone)}</p>${waBtns(p)}`;
+  $("idT").textContent = p.name; $("idB").innerHTML = head + `<div class="none">Carregando...</div>`; $("infoDlg").showModal();
+  try {
+    if (!recCache[id]) recCache[id] = (await getDocs(collection(db, "users", p.o, "pets", id, "records"))).docs.map(d => d.data());
+    const rs = recCache[id];
+    $("idB").innerHTML = head + Object.entries(TABS).map(([k, T]) => {
+      const l = rs.filter(r => r.type === k).sort((a, b) => b.date.localeCompare(a.date));
+      return `<h4 class="sec">${T.label}</h4>` + (l.length ? l.map(r => `<div class="rrow"><b>${esc(r.name)}</b><div class="dates"><span><em>Data</em> ${fmt(r.date)}</span>${r.nextDate ? `<span><em>Próxima</em> ${fmt(r.nextDate)}</span>` : ""}</div>${r.notes ? `<div class="note">${esc(r.notes)}</div>` : ""}</div>`).join("") : `<div class="note">Nenhum registro.</div>`);
+    }).join("");
+  } catch (e) { $("idB").innerHTML = head + `<div class="err">Não foi possível carregar.</div>`; }
+}
+
+/* ---------- mensagens de WhatsApp ---------- */
+const DEF = {
+  vacina: "Olá, {tutor}! Aqui é da Carteirinha Pet. A vacina de {pet} estava prevista para {data} e já passou. Vamos agendar a revacinação?",
+  vermifugo: "Olá, {tutor}! Aqui é da Carteirinha Pet. O vermífugo de {pet} estava previsto para {data} e já passou. Vamos manter a vermifugação em dia?",
+  antipulgas: "Olá, {tutor}! Aqui é da Carteirinha Pet. O antipulgas e carrapatos de {pet} estava previsto para {data} e já passou. Vamos renovar a proteção?"
+};
+const WL = { vacina: "vacina", vermifugo: "vermífugo", antipulgas: "antipulgas" };
+const msgOf = k => (A.m && A.m[k]) || DEF[k];
+function waBtns(p) {
+  const o = A.u[p.o], t = today();
+  const l = Object.keys(WL).filter(k => p.d && p.d[k] && p.d[k] < t);
+  if (!l.length) return "";
+  const wa = o && o.phone ? l.map(k => `<button class="chip wa" data-wa="${p.id}|${k}">WhatsApp: ${WL[k]}</button>`).join("") : "";
+  return `<div class="chips">${wa}<button class="chip nt" data-nt="${p.id}">Notificar no app</button></div>`;
+}
+function openWa(v) {
+  const [id, k] = v.split("|"), p = A.p[id], o = p && A.u[p.o];
+  if (!p || !o || !o.phone) return;
+  const txt = msgOf(k).replace(/\{tutor\}/g, () => (o.name || "").split(" ")[0]).replace(/\{pet\}/g, () => p.name).replace(/\{data\}/g, () => fmt(p.d[k]));
+  window.open(`https://wa.me/55${digits(o.phone)}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+}
+$("idB").onclick = e => { const w = e.target.closest("[data-wa]"); if (w) openWa(w.dataset.wa); const nt = e.target.closest("[data-nt]"); if (nt) sendNotice(nt.dataset.nt, false); };
+function renderMsgs() {
+  $("aPanel").innerHTML = `<h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin-bottom:4px">Mensagens do WhatsApp</h3>
+    <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 18px">Uma mensagem para cada tipo de atraso. Use {tutor}, {pet} e {data} (data prevista) no texto.</p>`
+    + Object.keys(LBL).map(k => `<div class="field"><label>${LBL[k]}</label><textarea id="m_${k}" rows="3" maxlength="500">${esc(msgOf(k))}</textarea></div>`).join("")
+    + `<div class="row" style="justify-content:flex-start"><button class="btn" id="mSave">Salvar mensagens</button><button class="btn ghost" id="mDef">Restaurar padrão</button></div><p class="hint" id="mOk"></p>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin:28px 0 4px">Produtos antipulgas e carrapatos</h3>
+    <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Cadastre o produto, os modelos (opcional, separados por vírgula) e depois de quantos dias repetir. Os tutores veem botões com estes produtos e também podem digitar o próprio.</p>
+    <div id="catRows"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" id="cAdd" type="button">Adicionar produto</button><button class="btn" id="cSave">Salvar lista</button></div><p class="hint" id="cOk"></p>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin:28px 0 4px">Vacinas (botões do formulário)</h3>
+    <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Para cada vacina, informe os dias entre uma dose e outra (365 = 1 ano). A antirrábica sempre usa o prazo cadastrado aqui, em qualquer idade. Nas demais, as duas primeiras doses seguem este prazo e depois a revacinação é anual; cães com mais de 1 ano são sempre anuais.</p>
+    <h4 class="sec">Cães</h4><div id="vacCao"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" type="button" id="vAddCao">Adicionar vacina</button></div>
+    <h4 class="sec">Gatos</h4><div id="vacGato"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" type="button" id="vAddGato">Adicionar vacina</button></div>
+    <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="vSave">Salvar vacinas</button></div><p class="hint" id="vOk"></p>`;
+  $("mDef").onclick = () => Object.keys(LBL).forEach(k => $("m_" + k).value = DEF[k]);
+  const catRow = (it = { n: "", m: [], d: "" }) => `<div class="crow"><input class="cn" placeholder="Produto (ex.: Credeli)" maxlength="60" value="${esc(it.n)}"><input class="cm" placeholder="Modelos, separados por vírgula (opcional)" maxlength="200" value="${esc((it.m || []).join(", "))}"><input class="cd" type="number" min="1" max="365" placeholder="Dias" value="${it.d || ""}"><button type="button" class="x" title="Remover">&times;</button></div>`;
+  $("catRows").innerHTML = CAT.map(c => catRow(c)).join("");
+  $("cAdd").onclick = () => $("catRows").insertAdjacentHTML("beforeend", catRow());
+  $("catRows").onclick = e => { const b = e.target.closest(".x"); if (b) b.closest(".crow").remove(); };
+  $("cSave").onclick = async () => {
+    const items = [...$("catRows").querySelectorAll(".crow")].map(w => ({
+      n: w.querySelector(".cn").value.trim().slice(0, 60),
+      m: w.querySelector(".cm").value.split(",").map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 10),
+      d: Math.min(365, Math.max(0, parseInt(w.querySelector(".cd").value) || 0))
+    })).filter(x => x.n).slice(0, 100);
+    try {
+      await setDoc(doc(db, "config", "antipulgas"), { items, updatedAt: serverTimestamp() });
+      CAT = items; localStorage.setItem("pet_cat_v2", JSON.stringify({ at: Date.now(), items })); $("cOk").textContent = "Lista salva.";
+    } catch (e) { $("cOk").textContent = "Não foi possível salvar."; }
+  };
+  const vRow = (it = { n: "", d: "" }) => `<div class="crow"><input class="vn" placeholder="Vacina (ex.: V11)" maxlength="40" value="${esc(it.n)}"><input class="vd" type="number" min="1" max="730" placeholder="Dias entre doses" value="${it.d || ""}"><button type="button" class="x" title="Remover">&times;</button></div>`;
+  [["Cao", "cao"], ["Gato", "gato"]].forEach(([id, k]) => {
+    $("vac" + id).innerHTML = VAC[k].map(v => vRow(v)).join("");
+    $("vAdd" + id).onclick = () => $("vac" + id).insertAdjacentHTML("beforeend", vRow());
+    $("vac" + id).onclick = e => { const b = e.target.closest(".x"); if (b) b.closest(".crow").remove(); };
+  });
+  $("vSave").onclick = async () => {
+    const rd = id => [...$("vac" + id).querySelectorAll(".crow")].map(w => ({ n: w.querySelector(".vn").value.trim().slice(0, 40), d: Math.min(730, Math.max(1, parseInt(w.querySelector(".vd").value) || 21)) })).filter(x => x.n).slice(0, 30);
+    const v = { cao: rd("Cao"), gato: rd("Gato") };
+    try {
+      await setDoc(doc(db, "config", "vacinas"), { ...v, updatedAt: serverTimestamp() });
+      VAC = v; localStorage.setItem("pet_vac_v2", JSON.stringify({ at: Date.now(), v })); $("vOk").textContent = "Vacinas salvas.";
+    } catch (e) { $("vOk").textContent = "Não foi possível salvar."; }
+  };
+  $("mSave").onclick = async () => {
+    const m = {}; Object.keys(LBL).forEach(k => m[k] = $("m_" + k).value.trim() || DEF[k]);
+    try {
+      await setDoc(doc(db, "config", "messages"), { ...m, updatedAt: serverTimestamp() });
+      A.m = m; localStorage.setItem(CK, JSON.stringify(A)); $("mOk").textContent = "Mensagens salvas.";
+    } catch (e) { $("mOk").textContent = "Não foi possível salvar."; }
+  };
+}
+
+/* ---------- instalar como app ---------- */
+let deferredInstall = null, askedNow = false;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; if (uid && !$("app").classList.contains("hidden")) askInstall(); });
+window.addEventListener("appinstalled", () => { localStorage.setItem("pwa_done", "1"); deferredInstall = null; if ($("instDlg").open) $("instDlg").close(); });
+function askInstall() {
+  if (askedNow || standalone() || localStorage.getItem("pwa_done")) return;
+  if (Date.now() - Number(localStorage.getItem("pwa_later") || 0) < 7 * 864e5) return;
+  if (!deferredInstall && !isIOS) return;
+  if (document.querySelector("dialog[open]")) return;
+  askedNow = true;
+  $("instIos").classList.toggle("hidden", !!deferredInstall);
+  $("instGo").classList.toggle("hidden", !deferredInstall);
+  $("instDlg").showModal();
+}
+const later = () => localStorage.setItem("pwa_later", String(Date.now()));
+$("instNo").onclick = () => { later(); $("instDlg").close(); };
+$("instDlg").addEventListener("cancel", later);
+$("instGo").onclick = async () => {
+  $("instDlg").close(); if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const c = await deferredInstall.userChoice; deferredInstall = null;
+  if (c.outcome !== "accepted") later();
+};
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ---------- notificações ---------- */
+const LBL2 = { vacina: "Vacina", vermifugo: "Vermífugo", antipulgas: "Antipulgas e carrapatos" };
+const stageOf = n => n < 1 ? 0 : n < 4 ? 1 : n < 11 ? 2 : 3 + Math.floor((n - 11) / 7);
+const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+function overdueItems() {
+  const t = today(), out = [];
+  pets.forEach(p => { if (!p.due) return; ["vacina", "vermifugo", "antipulgas"].forEach(k => { const d = p.due[k]; if (/^\d{4}-\d{2}-\d{2}$/.test(d || "") && d < t) out.push({ pet: p, kind: k, due: d, days: daysBetween(d, t) }); }); });
+  return out;
+}
+const getMsgs = () => { try { return JSON.parse(localStorage.getItem("pet_msgs_" + uid) || "[]"); } catch (e) { return []; } };
+const unread = () => Number(localStorage.getItem("pet_unread_" + uid) || 0);
+function updateBell() {
+  if (!uid) return;
+  const n = overdueItems().length + unread(), b = $("bellN");
+  b.textContent = n > 99 ? "99+" : String(n); b.classList.toggle("hidden", n === 0);
+}
+async function pushLocal(title, body, tag) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  try {
+    const reg = navigator.serviceWorker && (await navigator.serviceWorker.getRegistration());
+    if (reg) await reg.showNotification(title, { body, tag, icon: "icon-192.png", badge: "icon-192.png" });
+    else new Notification(title, { body, tag, icon: "icon-192.png" });
+  } catch (e) {}
+}
+/* avisos de atraso: dia em que atrasou, +3 dias, depois 1 por semana (controlado por aparelho) */
+function runNotifs() {
+  if (!uid) return;
+  updateBell();
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const key = "pet_nt_" + uid;
+  let st = {}; try { st = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+  const keep = {}, byPet = {};
+  overdueItems().forEach(o => {
+    const k = `${o.pet.id}|${o.kind}|${o.due}`, s = stageOf(o.days), old = st[k] || 0;
+    keep[k] = Math.max(old, s);
+    if (s > old) (byPet[o.pet.id] = byPet[o.pet.id] || { pet: o.pet, l: [] }).l.push(o);
+  });
+  localStorage.setItem(key, JSON.stringify(keep));
+  Object.values(byPet).forEach(g => pushLocal(`Carteirinha de ${g.pet.name}`, "Atrasado: " + g.l.map(o => `${LBL2[o.kind].toLowerCase()} (${o.days} ${o.days === 1 ? "dia" : "dias"})`).join(", "), "late-" + g.pet.id));
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) runNotifs(); });
+setInterval(runNotifs, 1800000);
+function addMsg(text) {
+  const l = getMsgs(); l.unshift({ t: Date.now(), text });
+  localStorage.setItem("pet_msgs_" + uid, JSON.stringify(l.slice(0, 20)));
+  localStorage.setItem("pet_unread_" + uid, String(unread() + 1));
+  pushLocal("Carteirinha Pet", text, "msg-" + Date.now()); updateBell();
+}
+function listenNotices() {
+  if (unsubNt) unsubNt();
+  unsubNt = onSnapshot(query(collection(db, "notices"), where("toUid", "==", uid)), s => {
+    s.docChanges().forEach(ch => { if (ch.type === "added") { addMsg(String(ch.doc.data().text || "").slice(0, 300)); deleteDoc(ch.doc.ref).catch(() => {}); } });
+  }, () => {});
+}
+function renderAvisos() {
+  const od = overdueItems().sort((a, b) => b.days - a.days), ms = getMsgs();
+  $("nBody").innerHTML = (ms.length ? `<h4 class="sec">Mensagens</h4>` + ms.map(m => `<div class="rrow"><div class="note">${new Date(m.t).toLocaleDateString("pt-BR")}</div>${esc(m.text)}</div>`).join("") : "")
+    + `<h4 class="sec">Itens atrasados</h4>`
+    + (od.length ? od.map(o => `<div class="rrow"><b>${esc(o.pet.name)}</b> · ${LBL2[o.kind]}<div class="dates"><span><em>Previsto para</em> ${fmt(o.due)}</span><span><em>Atraso</em> ${o.days} ${o.days === 1 ? "dia" : "dias"}</span></div></div>`).join("") : `<div class="note">Nenhum item atrasado. Tudo em dia!</div>`);
+  $("nPerm").classList.toggle("hidden", !("Notification" in window) || Notification.permission !== "default");
+}
+function openAvisos() { renderAvisos(); localStorage.setItem("pet_unread_" + uid, "0"); updateBell(); $("nDlg").showModal(); }
+$("bell").onclick = openAvisos;
+$("nOn").onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} renderAvisos(); runNotifs(); };
+function askNotif() {
+  if (!("Notification" in window) || Notification.permission !== "default") return;
+  if (Date.now() - Number(localStorage.getItem("pet_nask") || 0) < 7 * 864e5) return;
+  if (document.querySelector("dialog[open]") || !overdueItems().length) return;
+  localStorage.setItem("pet_nask", String(Date.now())); openAvisos();
+}
+/* admin: dispara aviso para o tutor */
+async function sendNotice(id, quiet) {
+  const p = A && A.p[id]; if (!p) return false;
+  const t = today(), l = Object.keys(WL).filter(k => p.d && p.d[k] && p.d[k] < t);
+  if (!l.length) return false;
+  const text = `Há itens atrasados na carteirinha de ${p.name}: ${l.map(k => WL[k]).join(", ")}. Que tal atualizar?`;
+  try { await addDoc(collection(db, "notices"), { toUid: p.o, petId: id, text, createdAt: serverTimestamp() }); if (!quiet) alert("Notificação enviada."); return true; }
+  catch (e) { if (!quiet) alert("Não foi possível enviar."); return false; }
+}
+async function sendAll() {
+  if (!lastLate.length || !confirm(`Enviar notificação para ${lastLate.length} animais com item atrasado?`)) return;
+  let ok = 0; for (const p of lastLate) if (await sendNotice(p.id, true)) ok++;
+  alert(`${ok} notificações enviadas.`);
+}
+
+/* ---------- tema claro/escuro ---------- */
+function setTheme(t, save, anim) {
+  const h = document.documentElement;
+  if (anim) h.classList.add("tt");
+  h.dataset.theme = t;
+  if (save) { try { localStorage.setItem("pet_theme", t); } catch (e) {} }
+  document.querySelectorAll(".tglh use,.tglx use").forEach(u => u.setAttribute("href", t === "dark" ? "#i-sun" : "#i-moon"));
+  if (anim) setTimeout(() => h.classList.remove("tt"), 450);
+}
+const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true, true);
+$("themeBtn").onclick = toggleTheme; $("themeBtn2").onclick = toggleTheme;
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!localStorage.getItem("pet_theme")) setTheme(e.matches ? "dark" : "light", false, true); });
+setTheme(document.documentElement.dataset.theme || "light");
+
+/* ---------- LGPD: consentimento, conta, exportação ---------- */
+function askConsent(u, d) {
+  return new Promise(res => {
+    $("consDlg").oncancel = e => e.preventDefault();
+    $("consDlg").showModal();
+    $("consOk").onclick = async () => {
+      try {
+        await setDoc(doc(db, "profiles", u.uid), { consent: { v: POLICY_V, at: serverTimestamp() }, updatedAt: serverTimestamp() }, { merge: true });
+        $("consDlg").close(); res({ uid: u.uid, ...d, consent: { v: POLICY_V } });
+      } catch (e) { alert("Não foi possível registrar o aceite. Tente novamente."); }
+    };
+    $("consNo").onclick = async () => { $("consDlg").close(); await signOut(auth); res(null); };
+  });
+}
+function openAcc() {
+  $("anm").value = profile.name || ""; $("aph").value = mask(profile.phone || ""); $("aem").textContent = auth.currentUser.email; $("aok").textContent = "";
+  $("accDel").classList.toggle("hidden", uid === ADMIN);
+  $("accDlg").showModal();
+}
+$("delAcc").onclick = openAcc;
+$("aph").oninput = e => e.target.value = mask(e.target.value);
+$("accSave").onclick = async () => {
+  const name = $("anm").value.trim(), phone = digits($("aph").value);
+  if (name.length < 3 || !okPhone(phone)) { $("aok").textContent = "Informe seu nome completo e um telefone válido com DDD."; return; }
+  try {
+    await setDoc(doc(db, "profiles", uid), { name, phone, updatedAt: serverTimestamp() }, { merge: true });
+    profile = { ...profile, name, phone }; $("who").textContent = name.split(" ")[0]; $("aok").textContent = "Dados atualizados.";
+  } catch (e) { $("aok").textContent = "Não foi possível salvar."; }
+};
+$("accExp").onclick = async () => {
+  const b = $("accExp"); b.disabled = true; b.textContent = "Preparando...";
+  try {
+    const clean = d => Object.fromEntries(Object.entries(d).filter(([k]) => k !== "idx" && k !== "due"));
+    const pr = await getDoc(doc(db, "profiles", uid)), ps = await getDocs(collection(db, "users", uid, "pets")), animais = [];
+    for (const p of ps.docs) { const rs = await getDocs(collection(p.ref, "records")); animais.push({ ...clean(p.data()), registros: rs.docs.map(x => clean(x.data())) }); }
+    const out = { exportado_em: new Date().toISOString(), conta: { email: auth.currentUser.email, ...(pr.exists() ? pr.data() : {}) }, animais };
+    const rep = (k, v) => v && typeof v === "object" && "seconds" in v && "nanoseconds" in v ? new Date(v.seconds * 1000).toISOString() : v;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, rep, 2)], { type: "application/json" }));
+    a.download = "meus-dados-carteirinha.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { $("aok").textContent = "Não foi possível exportar agora."; }
+  b.disabled = false; b.textContent = "Baixar meus dados (JSON)";
+};
+
+/* ---------- excluir conta ---------- */
+const isGoogle = u => u.providerData.some(p => p.providerId === "google.com");
+$("accDel").onclick = () => {
+  $("accDlg").close();
+  $("delErr").classList.add("hidden"); $("delTxt").value = ""; $("delPw").value = ""; $("delGo").disabled = true;
+  $("delPwF").classList.toggle("hidden", isGoogle(auth.currentUser));
+  $("delDlg").showModal();
+};
+$("delTxt").oninput = () => { $("delGo").disabled = $("delTxt").value.trim().toUpperCase() !== "EXCLUIR"; };
+$("delNo").onclick = () => $("delDlg").close();
+$("delGo").onclick = async () => {
+  const u = auth.currentUser, b = $("delGo"); b.disabled = true; b.textContent = "Excluindo...";
+  try {
+    if (isGoogle(u)) await reauthenticateWithPopup(u, new GoogleAuthProvider());
+    else await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, $("delPw").value));
+    if (unsubPets) unsubPets(); if (unsubRec) unsubRec(); unsubPets = unsubRec = null; watchedId = null;
+    const ps = await getDocs(collection(db, "users", uid, "pets"));
+    let batch = writeBatch(db), n = 0;
+    const del = async ref => { batch.delete(ref); if (++n >= 400) { await batch.commit(); batch = writeBatch(db); n = 0; } };
+    for (const p of ps.docs) {
+      const rs = await getDocs(collection(p.ref, "records"));
+      for (const r of rs.docs) await del(r.ref);
+      await del(p.ref);
+    }
+    if (n) await batch.commit();
+    for (const p of ps.docs) await pushIdx(p.id, p.data(), [], true);
+    await setDoc(doc(db, "profiles", uid), { deleted: true, updatedAt: serverTimestamp() });
+    ["pet_nt_", "pet_msgs_", "pet_unread_"].forEach(k => localStorage.removeItem(k + uid));
+    await deleteUser(u);
+    $("delDlg").close();
+  } catch (e) {
+    const m = { "auth/wrong-password": "Senha incorreta.", "auth/invalid-credential": "Senha incorreta.", "auth/popup-closed-by-user": "Confirmação cancelada.", "auth/missing-password": "Informe sua senha." };
+    const x = $("delErr"); x.textContent = m[e.code] || "Não foi possível excluir agora. Tente novamente."; x.classList.remove("hidden");
+    if (uid) { enter(u); }
+  }
+  b.textContent = "Excluir tudo"; b.disabled = $("delTxt").value.trim().toUpperCase() !== "EXCLUIR";
+};
+</script>
+</body>
+</html>
