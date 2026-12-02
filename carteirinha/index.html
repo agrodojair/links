@@ -455,7 +455,7 @@ const msgs = {
 const showErr = e => { const b = $("authErr"); b.textContent = msgs[e.code] || "Algo deu errado. Tente novamente."; b.classList.remove("hidden"); };
 let signupP = null, profile = null, view = "home";
 const POLICY_V = "2026-11-29";
-const ADMIN = "eW2c4pVntDZHq0M9Hx7z26CUagw2";
+const ADMIN = "R2VjtF68uNbSMR1pOYBPQzgZeNi2";
 const digits = v => (v || "").replace(/\D/g, "");
 const okPhone = d => d.length === 10 || d.length === 11;
 const mask = v => { v = digits(v).slice(0, 11); if (v.length > 10) return `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`; if (v.length > 6) return `(${v.slice(0, 2)}) ${v.slice(2, 6)}-${v.slice(6)}`; if (v.length > 2) return `(${v.slice(0, 2)}) ${v.slice(2)}`; return v; };
