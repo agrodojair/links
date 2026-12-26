@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Redirecionando…</title>
+  <script>
+    (function () {
+      var destino = new URL("https://agrodojair.com/racoes");
+      var cod = new URLSearchParams(window.location.search).get("cod");
+      if (cod) destino.searchParams.set("cod", cod);
+      window.location.replace(destino.href);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://agrodojair.com/racoes">
+  </noscript>
+</head>
+<body>
+  <p>Redirecionando… <a href="https://agrodojair.com/racoes">Clique aqui</a> se não abrir.</p>
+</body>
+</html>
